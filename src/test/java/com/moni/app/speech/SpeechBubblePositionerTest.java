@@ -10,19 +10,21 @@ class SpeechBubblePositionerTest {
     private static final Rectangle2D BOUNDS = new Rectangle2D(0, 0, 1000, 800);
 
     @Test
-    void usesLeftPlacementAtTheRightScreenEdge() {
+    void attachesTheTailToTheCharacterTopLeft() {
         SpeechBubblePosition position = SpeechBubblePositioner.position(872, 300, 128, 160, 220, 110, BOUNDS);
 
-        assertEquals(SpeechBubblePosition.Placement.LEFT, position.placement());
-        assertEquals(646, position.x());
+        assertEquals(SpeechBubblePosition.Placement.ABOVE, position.placement());
+        assertEquals(685, position.x());
+        assertEquals(217, position.y());
     }
 
     @Test
-    void usesRightPlacementAtTheLeftScreenEdge() {
+    void keepsTheUpperLeftPlacementWithinTheLeftScreenEdge() {
         SpeechBubblePosition position = SpeechBubblePositioner.position(0, 300, 128, 160, 220, 110, BOUNDS);
 
-        assertEquals(SpeechBubblePosition.Placement.RIGHT, position.placement());
-        assertEquals(134, position.x());
+        assertEquals(SpeechBubblePosition.Placement.ABOVE, position.placement());
+        assertEquals(0, position.x());
+        assertEquals(217, position.y());
     }
 
     @Test
@@ -30,7 +32,7 @@ class SpeechBubblePositionerTest {
         SpeechBubblePosition position = SpeechBubblePositioner.position(400, 0, 128, 160, 220, 110, BOUNDS);
 
         assertEquals(SpeechBubblePosition.Placement.BELOW, position.placement());
-        assertEquals(166, position.y());
+        assertEquals(160, position.y());
     }
 
     @Test

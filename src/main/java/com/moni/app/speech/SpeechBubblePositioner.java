@@ -4,7 +4,9 @@ import javafx.geometry.Rectangle2D;
 
 /** Pure screen-bounded placement rules for the speech bubble popup. */
 public final class SpeechBubblePositioner {
-    private static final int GAP = 6;
+    // Tail-tip coordinates within the 220x110 popup, after the bubble artwork is scaled.
+    private static final int TAIL_TIP_X = 187;
+    private static final int TAIL_TIP_Y = 83;
 
     private SpeechBubblePositioner() {
     }
@@ -24,30 +26,20 @@ public final class SpeechBubblePositioner {
         int maxY = rounded(visualBounds.getMaxY());
         int characterX = rounded(stageX);
         int characterY = rounded(stageY);
-        int characterWidth = rounded(stageWidth);
         int characterHeight = rounded(stageHeight);
-        int centeredX = characterX + (characterWidth - bubbleWidth) / 2;
-        int aboveY = characterY - bubbleHeight - GAP;
+        int upperLeftX = characterX - TAIL_TIP_X;
+        int aboveY = characterY - TAIL_TIP_Y;
 
         if (aboveY >= minY) {
-            if (centeredX >= minX && centeredX + bubbleWidth <= maxX) {
-                return new SpeechBubblePosition(centeredX, aboveY, SpeechBubblePosition.Placement.ABOVE);
-            }
-            int leftX = characterX - bubbleWidth - GAP;
-            if (leftX >= minX) {
-                return new SpeechBubblePosition(leftX, aboveY, SpeechBubblePosition.Placement.LEFT);
-            }
-            int rightX = characterX + characterWidth + GAP;
-            if (rightX + bubbleWidth <= maxX) {
-                return new SpeechBubblePosition(rightX, aboveY, SpeechBubblePosition.Placement.RIGHT);
-            }
-            return new SpeechBubblePosition(clamp(centeredX, minX, maxX - bubbleWidth), aboveY,
+            return new SpeechBubblePosition(
+                    clamp(upperLeftX, minX, maxX - bubbleWidth),
+                    clamp(aboveY, minY, maxY - bubbleHeight),
                     SpeechBubblePosition.Placement.ABOVE);
         }
 
-        int belowY = characterY + characterHeight + GAP;
+        int belowY = characterY + characterHeight;
         return new SpeechBubblePosition(
-                clamp(centeredX, minX, maxX - bubbleWidth),
+                clamp(upperLeftX, minX, maxX - bubbleWidth),
                 clamp(belowY, minY, maxY - bubbleHeight),
                 SpeechBubblePosition.Placement.BELOW
         );
