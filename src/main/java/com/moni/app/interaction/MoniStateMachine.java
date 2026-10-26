@@ -52,6 +52,10 @@ final class MoniStateMachine {
         return true;
     }
 
+    boolean canShowForegroundReaction() {
+        return state != State.GRABBING && state != State.TALKING;
+    }
+
     boolean releaseGrabToIdle() {
         if (state != State.GRABBING) {
             return false;

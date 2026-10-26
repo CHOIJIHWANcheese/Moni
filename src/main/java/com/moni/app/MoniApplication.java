@@ -12,6 +12,7 @@ import com.moni.app.speech.SpeechBubbleController;
 import com.moni.app.sleep.SleepConfiguration;
 import com.moni.app.foreground.ForegroundApplicationMonitor;
 import com.moni.app.foreground.ForegroundApplicationProviders;
+import com.moni.app.foreground.ForegroundReactionController;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.Group;
@@ -35,9 +36,11 @@ public final class MoniApplication extends Application {
     private static final double FRAME_WIDTH = 128;
     private static final double FRAME_HEIGHT = 160;
     private static final double SCREEN_MARGIN = 24;
+    private static final java.time.Duration FOREGROUND_REACTION_DURATION = java.time.Duration.ofSeconds(4);
 
     private MoniDragController dragController;
     private ForegroundApplicationMonitor foregroundMonitor;
+    private ForegroundReactionController foregroundReactionController;
 
     @Override
     public void start(Stage stage) {
@@ -82,9 +85,16 @@ public final class MoniApplication extends Application {
         stage.show();
         dragController.start();
         dragController.showMessageAfter("안녕! 오늘도 같이 해보자.", java.time.Duration.ofSeconds(4), java.time.Duration.ofSeconds(1));
+        foregroundReactionController = new ForegroundReactionController();
         foregroundMonitor = new ForegroundApplicationMonitor(
                 ForegroundApplicationProviders.forCurrentPlatform(),
-                application -> System.out.println("[Moni] Active app: " + application.executableName())
+                application -> {
+                    System.out.println("[Moni] Active app: " + application.executableName());
+                    Platform.runLater(() -> foregroundReactionController.requestReaction(
+                            application.executableName(),
+                            message -> dragController.showForegroundReaction(message, FOREGROUND_REACTION_DURATION)
+                    ));
+                }
         );
         foregroundMonitor.start();
         Platform.runLater(() -> positionInBottomRight(stage));
@@ -96,6 +106,9 @@ public final class MoniApplication extends Application {
     }
 
     private void stopServices() {
+        if (foregroundReactionController != null) {
+            foregroundReactionController.setEnabled(false);
+        }
         if (foregroundMonitor != null) {
             foregroundMonitor.close();
         }

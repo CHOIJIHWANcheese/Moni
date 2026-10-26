@@ -117,6 +117,17 @@ public final class MoniDragController {
         delayedMessageTimer.playFromStart();
     }
 
+    /**
+     * Displays a foreground-program reaction when it will not interrupt a grab or active dialogue.
+     * This method must be called from the JavaFX application thread.
+     */
+    public boolean showForegroundReaction(String text, Duration displayDuration) {
+        if (!stateMachine.canShowForegroundReaction()) {
+            return false;
+        }
+        return showMessage(text, displayDuration);
+    }
+
     private void handleMousePressed(MouseEvent event) {
         if (event.getButton() != MouseButton.PRIMARY || !stateMachine.beginGrabbing()) {
             return;
@@ -190,9 +201,9 @@ public final class MoniDragController {
         sleepAnimator.start();
     }
 
-    private void showMessage(String text, Duration displayDuration) {
+    private boolean showMessage(String text, Duration displayDuration) {
         if (!stateMachine.beginTalking()) {
-            return;
+            return false;
         }
         walkController.stop();
         sleepController.stop();
@@ -200,6 +211,7 @@ public final class MoniDragController {
         imageView.setImage(talkImage);
         talkAnimator.start();
         speechBubbleController.showMessage(text, displayDuration);
+        return true;
     }
 
     private void finishTalking() {

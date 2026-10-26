@@ -119,6 +119,22 @@ class MoniStateMachineTest {
     }
 
     @Test
+    void grabbingRejectsForegroundReactions() {
+        MoniStateMachine stateMachine = new MoniStateMachine();
+
+        assertTrue(stateMachine.beginGrabbing());
+        assertFalse(stateMachine.canShowForegroundReaction());
+    }
+
+    @Test
+    void talkingRejectsForegroundReactions() {
+        MoniStateMachine stateMachine = new MoniStateMachine();
+
+        assertTrue(stateMachine.beginTalking());
+        assertFalse(stateMachine.canShowForegroundReaction());
+    }
+
+    @Test
     void talkingTransitionsThroughGrabbingToIdle() {
         MoniStateMachine stateMachine = new MoniStateMachine();
 
