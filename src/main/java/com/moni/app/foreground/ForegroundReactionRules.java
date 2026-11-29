@@ -4,26 +4,26 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
-/** Maps supported foreground executable names to Moni's output-only reactions. */
+/** Maps supported foreground executable names to situation prompts for AI dialogue. */
 public final class ForegroundReactionRules {
-    private static final Map<String, String> REACTIONS = Map.ofEntries(
-            Map.entry("code.exe", "개발 중이구나! 막히면 불러줘."),
-            Map.entry("idea64.exe", "개발 중이구나! 막히면 불러줘."),
-            Map.entry("devenv.exe", "개발 중이구나! 막히면 불러줘."),
-            Map.entry("chrome.exe", "인터넷을 살펴보고 있네."),
-            Map.entry("msedge.exe", "인터넷을 살펴보고 있네."),
-            Map.entry("firefox.exe", "인터넷을 살펴보고 있네."),
-            Map.entry("explorer.exe", "파일을 정리하는 중이야?"),
-            Map.entry("notepad.exe", "문서를 작성하고 있구나."),
-            Map.entry("winword.exe", "문서를 작성하고 있구나."),
-            Map.entry("windowsterminal.exe", "명령어를 입력하는 중이네."),
-            Map.entry("powershell.exe", "명령어를 입력하는 중이네."),
-            Map.entry("pwsh.exe", "명령어를 입력하는 중이네."),
-            Map.entry("cmd.exe", "명령어를 입력하는 중이네.")
+    private static final Map<String, String> SITUATIONS = Map.ofEntries(
+            Map.entry("code.exe", "사용자가 Visual Studio Code로 개발 중이다. 짧게 반응해라."),
+            Map.entry("idea64.exe", "사용자가 IntelliJ IDEA로 개발 중이다. 짧게 반응해라."),
+            Map.entry("devenv.exe", "사용자가 Visual Studio로 개발 중이다. 짧게 반응해라."),
+            Map.entry("chrome.exe", "사용자가 Chrome으로 인터넷을 보고 있다. 짧게 반응해라."),
+            Map.entry("msedge.exe", "사용자가 Edge로 인터넷을 보고 있다. 짧게 반응해라."),
+            Map.entry("firefox.exe", "사용자가 Firefox로 인터넷을 보고 있다. 짧게 반응해라."),
+            Map.entry("explorer.exe", "사용자가 파일 탐색기를 사용 중이다. 짧게 반응해라."),
+            Map.entry("notepad.exe", "사용자가 메모장에서 글을 작성 중이다. 짧게 반응해라."),
+            Map.entry("winword.exe", "사용자가 Word에서 문서를 작성 중이다. 짧게 반응해라."),
+            Map.entry("windowsterminal.exe", "사용자가 Windows Terminal을 사용 중이다. 짧게 반응해라."),
+            Map.entry("powershell.exe", "사용자가 PowerShell을 사용 중이다. 짧게 반응해라."),
+            Map.entry("pwsh.exe", "사용자가 PowerShell을 사용 중이다. 짧게 반응해라."),
+            Map.entry("cmd.exe", "사용자가 명령 프롬프트를 사용 중이다. 짧게 반응해라.")
     );
 
-    public Optional<String> reactionFor(String executableName) {
-        return Optional.ofNullable(REACTIONS.get(normalizeExecutableName(executableName)));
+    public Optional<String> contextFor(String executableName) {
+        return Optional.ofNullable(SITUATIONS.get(normalizeExecutableName(executableName)));
     }
 
     static String normalizeExecutableName(String executableName) {

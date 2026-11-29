@@ -64,9 +64,13 @@ public final class WalkController {
         Rectangle2D visualBounds = currentScreen().getVisualBounds();
         WalkPlanner.createPlan(
                 stage.getX(),
+                stage.getY(),
                 stage.getWidth(),
+                stage.getHeight(),
                 visualBounds.getMinX(),
+                visualBounds.getMinY(),
                 visualBounds.getMaxX(),
+                visualBounds.getMaxY(),
                 random
         ).ifPresentOrElse(plan -> {
             if (!walkStarted.test(plan)) {
@@ -75,6 +79,7 @@ public final class WalkController {
             }
             activePlan = plan;
             stage.setX(plan.startX());
+            stage.setY(plan.startY());
             previousFrameNanos = 0;
             movementTimer.start();
         }, this::scheduleNextWalk);
@@ -92,11 +97,17 @@ public final class WalkController {
 
         double elapsedSeconds = (now - previousFrameNanos) / 1_000_000_000.0;
         previousFrameNanos = now;
-        double nextX = stage.getX() + activePlan.direction().horizontalSign() * SPEED_PX_PER_SECOND * elapsedSeconds;
-        boolean reachedTarget = activePlan.direction() == WalkDirection.LEFT
-                ? nextX <= activePlan.targetX()
-                : nextX >= activePlan.targetX();
+        double movement = SPEED_PX_PER_SECOND * elapsedSeconds;
+        double nextX = stage.getX() + activePlan.direction().horizontalSign() * movement;
+        double nextY = stage.getY() + activePlan.direction().verticalSign() * movement;
+        boolean reachedTarget = switch (activePlan.direction()) {
+            case LEFT -> nextX <= activePlan.targetX();
+            case RIGHT -> nextX >= activePlan.targetX();
+            case UP -> nextY <= activePlan.targetY();
+            case DOWN -> nextY >= activePlan.targetY();
+        };
         stage.setX(reachedTarget ? activePlan.targetX() : nextX);
+        stage.setY(reachedTarget ? activePlan.targetY() : nextY);
         if (reachedTarget) {
             movementTimer.stop();
             activePlan = null;

@@ -9,6 +9,8 @@ final class MoniStateMachine {
         GRABBING,
         WALKING_LEFT,
         WALKING_RIGHT,
+        WALKING_UP,
+        WALKING_DOWN,
         SLEEPING,
         TALKING
     }
@@ -23,7 +25,12 @@ final class MoniStateMachine {
         if (state != State.IDLE) {
             return false;
         }
-        state = direction == WalkDirection.LEFT ? State.WALKING_LEFT : State.WALKING_RIGHT;
+        state = switch (direction) {
+            case LEFT -> State.WALKING_LEFT;
+            case RIGHT -> State.WALKING_RIGHT;
+            case UP -> State.WALKING_UP;
+            case DOWN -> State.WALKING_DOWN;
+        };
         return true;
     }
 
@@ -36,7 +43,7 @@ final class MoniStateMachine {
     }
 
     boolean beginSleeping() {
-        if (state != State.IDLE && state != State.WALKING_LEFT && state != State.WALKING_RIGHT) {
+        if (state != State.IDLE && !isWalking()) {
             return false;
         }
         state = State.SLEEPING;
@@ -65,7 +72,7 @@ final class MoniStateMachine {
     }
 
     boolean finishWalkingToIdle() {
-        if (state != State.WALKING_LEFT && state != State.WALKING_RIGHT) {
+        if (!isWalking()) {
             return false;
         }
         state = State.IDLE;
@@ -82,5 +89,12 @@ final class MoniStateMachine {
 
     void resetToIdle() {
         state = State.IDLE;
+    }
+
+    private boolean isWalking() {
+        return state == State.WALKING_LEFT
+                || state == State.WALKING_RIGHT
+                || state == State.WALKING_UP
+                || state == State.WALKING_DOWN;
     }
 }

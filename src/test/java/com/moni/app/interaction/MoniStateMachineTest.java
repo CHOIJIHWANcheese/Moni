@@ -20,6 +20,18 @@ class MoniStateMachineTest {
     }
 
     @Test
+    void verticalWalkingReturnsToIdle() {
+        MoniStateMachine stateMachine = new MoniStateMachine();
+
+        assertTrue(stateMachine.beginWalking(WalkDirection.UP));
+        assertEquals(MoniStateMachine.State.WALKING_UP, stateMachine.state());
+        assertTrue(stateMachine.finishWalkingToIdle());
+        assertTrue(stateMachine.beginWalking(WalkDirection.DOWN));
+        assertEquals(MoniStateMachine.State.WALKING_DOWN, stateMachine.state());
+        assertTrue(stateMachine.finishWalkingToIdle());
+    }
+
+    @Test
     void primaryPressDuringWalkingTransitionsThroughGrabbingToIdle() {
         MoniStateMachine stateMachine = new MoniStateMachine();
 

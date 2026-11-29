@@ -44,4 +44,14 @@ class SpeechBubblePositionerTest {
         assertTrue(position.x() + 220 <= BOUNDS.getMaxX());
         assertTrue(position.y() + 110 <= BOUNDS.getMaxY());
     }
+
+    @Test
+    void movesTheTailDownWhenOnlyTheMiddleSectionGetsTaller() {
+        SpeechBubblePosition position = SpeechBubblePositioner.position(
+                400, 300, 128, 160, 220, 170, BOUNDS
+        );
+
+        assertEquals(SpeechBubblePosition.Placement.ABOVE, position.placement());
+        assertEquals(157, position.y());
+    }
 }

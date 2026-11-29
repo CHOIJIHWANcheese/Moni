@@ -45,6 +45,10 @@ public final class SpeechBubbleController {
         if (!popup.isShowing()) {
             popup.show(owner);
         }
+        view.applyCss();
+        view.layout();
+        popup.setWidth(view.width());
+        popup.setHeight(view.height());
         reposition();
         displayTimer.stop();
         displayTimer.setDuration(javafx.util.Duration.millis(duration.toMillis()));
@@ -54,6 +58,10 @@ public final class SpeechBubbleController {
     public void hide() {
         displayTimer.stop();
         popup.hide();
+    }
+
+    public void setTemporarilyHidden(boolean hidden) {
+        popup.setOpacity(hidden ? 0 : 1);
     }
 
     public void dispose() {
@@ -73,8 +81,8 @@ public final class SpeechBubbleController {
                 owner.getY(),
                 owner.getWidth(),
                 owner.getHeight(),
-                SpeechBubbleView.WIDTH,
-                SpeechBubbleView.HEIGHT,
+                view.width(),
+                view.height(),
                 currentScreen().getVisualBounds()
         );
         view.setPlacement(position.placement());

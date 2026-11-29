@@ -52,12 +52,12 @@ public final class ForegroundReactionController {
         }
 
         String normalizedName = ForegroundReactionRules.normalizeExecutableName(executableName);
-        String message = rules.reactionFor(normalizedName).orElse(null);
-        if (message == null || isCoolingDown(normalizedName, now)) {
+        String context = rules.contextFor(normalizedName).orElse(null);
+        if (context == null || isCoolingDown(normalizedName, now)) {
             return false;
         }
 
-        if (!presenter.show(message)) {
+        if (!presenter.show(context)) {
             return false;
         }
 
@@ -78,6 +78,6 @@ public final class ForegroundReactionController {
 
     @FunctionalInterface
     public interface ReactionPresenter {
-        boolean show(String message);
+        boolean show(String context);
     }
 }

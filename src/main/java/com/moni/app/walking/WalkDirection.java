@@ -1,17 +1,29 @@
 package com.moni.app.walking;
 
-/** Horizontal movement direction for an automatic walk. */
+/** One of the four screen-axis directions available to an automatic walk. */
 public enum WalkDirection {
-    LEFT(-1),
-    RIGHT(1);
+    LEFT(-1, 0),
+    RIGHT(1, 0),
+    UP(0, -1),
+    DOWN(0, 1);
 
     private final int horizontalSign;
+    private final int verticalSign;
 
-    WalkDirection(int horizontalSign) {
+    WalkDirection(int horizontalSign, int verticalSign) {
         this.horizontalSign = horizontalSign;
+        this.verticalSign = verticalSign;
     }
 
     public int horizontalSign() {
         return horizontalSign;
+    }
+
+    public int verticalSign() {
+        return verticalSign;
+    }
+
+    public boolean isHorizontal() {
+        return verticalSign == 0;
     }
 }

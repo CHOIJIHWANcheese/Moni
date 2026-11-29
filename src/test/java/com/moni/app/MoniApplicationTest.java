@@ -21,6 +21,12 @@ class MoniApplicationTest {
     }
 
     @Test
+    void verticalWalkingSpritesAreAvailableOnTheClasspath() {
+        assertNotNull(MoniApplication.class.getResource("/moni/moni_walk_up.png"));
+        assertNotNull(MoniApplication.class.getResource("/moni/moni_walk_down.png"));
+    }
+
+    @Test
     void speechBubbleBackgroundIsAvailableOnTheClasspath() {
         assertNotNull(
                 MoniApplication.class.getResource("/ui/moni_speech_bubble.png"),

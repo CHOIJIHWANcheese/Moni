@@ -10,29 +10,29 @@ class ForegroundReactionRulesTest {
 
     @Test
     void matchesExecutableNamesWithoutCaseSensitivity() {
-        assertEquals("개발 중이구나! 막히면 불러줘.", rules.reactionFor("cOdE.eXe").orElseThrow());
-        assertEquals("문서를 작성하고 있구나.", rules.reactionFor("WINWORD.EXE").orElseThrow());
+        assertEquals("사용자가 Visual Studio Code로 개발 중이다. 짧게 반응해라.", rules.contextFor("cOdE.eXe").orElseThrow());
+        assertEquals("사용자가 Word에서 문서를 작성 중이다. 짧게 반응해라.", rules.contextFor("WINWORD.EXE").orElseThrow());
     }
 
     @Test
     void returnsConfiguredReactionsForEverySupportedProgram() {
-        assertEquals("개발 중이구나! 막히면 불러줘.", rules.reactionFor("Code.exe").orElseThrow());
-        assertEquals("개발 중이구나! 막히면 불러줘.", rules.reactionFor("idea64.exe").orElseThrow());
-        assertEquals("개발 중이구나! 막히면 불러줘.", rules.reactionFor("devenv.exe").orElseThrow());
-        assertEquals("인터넷을 살펴보고 있네.", rules.reactionFor("chrome.exe").orElseThrow());
-        assertEquals("인터넷을 살펴보고 있네.", rules.reactionFor("msedge.exe").orElseThrow());
-        assertEquals("인터넷을 살펴보고 있네.", rules.reactionFor("firefox.exe").orElseThrow());
-        assertEquals("파일을 정리하는 중이야?", rules.reactionFor("explorer.exe").orElseThrow());
-        assertEquals("문서를 작성하고 있구나.", rules.reactionFor("notepad.exe").orElseThrow());
-        assertEquals("문서를 작성하고 있구나.", rules.reactionFor("WINWORD.EXE").orElseThrow());
-        assertEquals("명령어를 입력하는 중이네.", rules.reactionFor("WindowsTerminal.exe").orElseThrow());
-        assertEquals("명령어를 입력하는 중이네.", rules.reactionFor("powershell.exe").orElseThrow());
-        assertEquals("명령어를 입력하는 중이네.", rules.reactionFor("pwsh.exe").orElseThrow());
-        assertEquals("명령어를 입력하는 중이네.", rules.reactionFor("cmd.exe").orElseThrow());
+        assertTrue(rules.contextFor("Code.exe").orElseThrow().contains("Visual Studio Code"));
+        assertTrue(rules.contextFor("idea64.exe").orElseThrow().contains("IntelliJ IDEA"));
+        assertTrue(rules.contextFor("devenv.exe").orElseThrow().contains("Visual Studio"));
+        assertTrue(rules.contextFor("chrome.exe").orElseThrow().contains("Chrome"));
+        assertTrue(rules.contextFor("msedge.exe").orElseThrow().contains("Edge"));
+        assertTrue(rules.contextFor("firefox.exe").orElseThrow().contains("Firefox"));
+        assertTrue(rules.contextFor("explorer.exe").orElseThrow().contains("파일 탐색기"));
+        assertTrue(rules.contextFor("notepad.exe").orElseThrow().contains("메모장"));
+        assertTrue(rules.contextFor("WINWORD.EXE").orElseThrow().contains("Word"));
+        assertTrue(rules.contextFor("WindowsTerminal.exe").orElseThrow().contains("Windows Terminal"));
+        assertTrue(rules.contextFor("powershell.exe").orElseThrow().contains("PowerShell"));
+        assertTrue(rules.contextFor("pwsh.exe").orElseThrow().contains("PowerShell"));
+        assertTrue(rules.contextFor("cmd.exe").orElseThrow().contains("명령 프롬프트"));
     }
 
     @Test
     void returnsEmptyForUnsupportedPrograms() {
-        assertTrue(rules.reactionFor("Moni.exe").isEmpty());
+        assertTrue(rules.contextFor("Moni.exe").isEmpty());
     }
 }
